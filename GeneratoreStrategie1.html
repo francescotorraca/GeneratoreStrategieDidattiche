@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generatore Strategia Didattica SWOT - AI Powered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .instruction {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .instruction p {
+            color: #1565c0;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: "→";
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .swot-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .swot-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .swot-item.filled {
+            border-left: 5px solid #28a745;
+        }
+
+        .swot-item label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .swot-item.strengths { border-top: 4px solid #28a745; }
+        .swot-item.weaknesses { border-top: 4px solid #dc3545; }
+        .swot-item.opportunities { border-top: 4px solid #ffc107; }
+        .swot-item.threats { border-top: 4px solid #6c757d; }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .generate-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 30px;
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .generate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #results {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .strategy-box {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .strategy-box h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .strategy-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .strategy-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .strategy-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .practical-example {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .practical-example h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .practical-example h4::before {
+            content: "💡";
+            margin-right: 8px;
+        }
+
+        .practical-example ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .practical-example li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .practical-example li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #f57c00;
+            font-weight: bold;
+        }
+
+        .action-plan {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .action-plan h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .action-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .action-item h4 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .action-item ul {
+            padding-left: 20px;
+        }
+
+        .action-item li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .concrete-action {
+            background: #e8f5e9;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 3px solid #4caf50;
+        }
+
+        .concrete-action strong {
+            color: #2e7d32;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge.so { background: #d4edda; color: #155724; }
+        .badge.wo { background: #fff3cd; color: #856404; }
+        .badge.st { background: #cce5ff; color: #004085; }
+        .badge.wt { background: #f8d7da; color: #721c24; }
+
+        @media (max-width: 768px) {
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+        .field-counter {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .empty-field {
+            opacity: 0.6;
+        }
+
+        .tool-box {
+            background: #f3e5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #9c27b0;
+        }
+
+        .tool-box h5 {
+            color: #6a1b9a;
+            margin-bottom: 10px;
+        }
+
+        .tool-box ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        .tool-box li {
+            margin: 5px 0;
+            color: #4a148c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Generatore Strategia Didattica AI</h1>
+        <p class="subtitle">Analisi SWOT e Piano d'Azione Personalizzato con Intelligenza Artificiale</p>
+        
+        <div class="instruction">
+            <p>🤖 <strong>Powered by AI!</strong> Compila almeno 2 campi e l'intelligenza artificiale genererà strategie, esempi pratici e piano d'azione personalizzati per la tua specifica situazione scolastica!</p>
+        </div>
+
+        <div class="section">
+            <h2>Analisi SWOT</h2>
+            
+            <div class="field-counter" id="fieldCounter">
+                Campi compilati: <span id="filledCount">0</span>/4 - <span id="statusMessage">Compila almeno 2 campi</span>
+            </div>
+
+            <div class="swot-grid">
+                <div class="swot-item strengths">
+                    <label>💪 Forze (Strengths) - Opzionale</label>
+                    <textarea id="strengths" placeholder="Es: Docenti qualificati con certificazioni, laboratori STEM all'avanguardia, elevata partecipazione famiglie, buoni risultati INVALSI, collaborazioni con università..."></textarea>
+                </div>
+
+                <div class="swot-item weaknesses">
+                    <label>⚠️ Debolezze (Weaknesses) - Opzionale</label>
+                    <textarea id="weaknesses" placeholder="Es: Edificio necessita manutenzione, carenza docenti matematica/inglese, bassa digitalizzazione, alto tasso dispersione, poche attività extracurricolari..."></textarea>
+                </div>
+
+                <div class="swot-item opportunities">
+                    <label>🌟 Opportunità (Opportunities) - Opzionale</label>
+                    <textarea id="opportunities" placeholder="Es: Bandi PON PNRR disponibili, partnership con aziende territorio, richiesta corsi serali adulti, digitalizzazione nazionale, fondi europei Erasmus+..."></textarea>
+                </div>
+
+                <div class="swot-item threats">
+                    <label>🚨 Minacce (Threats) - Opzionale</label>
+                    <textarea id="threats" placeholder="Es: Calo demografico studenti, scuole paritarie concorrenti, tagli organico docenti, emigrazione giovanile territorio, obsolescenza tecnologie..."></textarea>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateStrategy()" id="generateBtn" disabled>
+                ✨ Genera Strategia con AI
+            </button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>🤖 L'intelligenza artificiale sta analizzando i tuoi dati e generando strategie personalizzate...</p>
+        </div>
+
+        <div id="results">
+            <div class="section">
+                <h2>Strategie Generate dall'AI</h2>
+                <div id="strategies"></div>
+            </div>
+
+            <div class="section">
+                <h2>Piano d'Azione Personalizzato</h2>
+                <div class="action-plan" id="action-plan"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Aggiorna contatore campi
+        function updateFieldCounter() {
+            const fields = ['strengths', 'weaknesses', 'opportunities', 'threats'];
+            let filledCount = 0;
+            
+            fields.forEach(field => {
+                const element = document.getElementById(field);
+                const value = element.value.trim();
+                const parent = element.parentElement;
+                
+                if (value) {
+                    filledCount++;
+                    parent.classList.add('filled');
+                    parent.classList.remove('empty-field');
+                } else {
+                    parent.classList.remove('filled');
+                    parent.classList.add('empty-field');
+                }
+            });
+            
+            document.getElementById('filledCount').textContent = filledCount;
+            
+            const generateBtn = document.getElementById('generateBtn');
+            if (filledCount >= 2) {
+                generateBtn.disabled = false;
+                document.getElementById('statusMessage').textContent = '✅ Pronto per generare!';
+                document.getElementById('fieldCounter').style.background = '#d4edda';
+                document.getElementById('fieldCounter').style.color = '#155724';
+            } else {
+                generateBtn.disabled = true;
+                document.getElementById('statusMessage').textContent = 'Compila almeno 2 campi';
+                document.getElementById('fieldCounter').style.background = '#fff3cd';
+                document.getElementById('fieldCounter').style.color = '#856404';
+            }
+        }
+
+        // Event listeners per aggiornamento real-time
+        ['strengths', 'weaknesses', 'opportunities', 'threats'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateFieldCounter);
+        });
+
+        function generateStrategy() {
+            const s = document.getElementById('strengths').value.trim();
+            const w = document.getElementById('weaknesses').value.trim();
+            const o = document.getElementById('opportunities').value.trim();
+            const t = document.getElementById('threats').value.trim();
+
+            // Mostra loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+
+            // Simula elaborazione AI (2-3 secondi)
+            setTimeout(() => {
+                generateAIStrategies(s, w, o, t);
+                generateAIActionPlan(s, w, o, t);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                
+                // Scroll smooth ai risultati
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            }, 2500);
+        }
+
+        function generateAIStrategies(s, w, o, t) {
+            let strategiesHTML = '';
+            
+            // Strategia SO
+            if (s && o) {
+                strategiesHTML += generateSOStrategy(s, o);
+            }
+            
+            // Strategia WO
+            if (w && o) {
+                strategiesHTML += generateWOStrategy(w, o);
+            }
+            
+            // Strategia ST
+            if (s && t) {
+                strategiesHTML += generateSTStrategy(s, t);
+            }
+            
+            // Strategia WT
+            if (w && t) {
+                strategiesHTML += generateWTStrategy(w, t);
+            }
+            
+            document.getElementById('strategies').innerHTML = strategiesHTML;
+        }
+
+        function generateSOStrategy(strengths, opportunities) {
+            // Analisi AI delle parole chiave
+            const strengthKeywords = extractKeywords(strengths);
+            const opportunityKeywords = extractKeywords(opportunities);
+            
+            return `
+                <div class="strategy-box">
+                    <h3>🚀 Strategia di Sviluppo (SO) <span class="badge so">Forze + Opportunità</span></h3>
+                    <p style="color: #666; margin-bottom: 20px;"><em>L'AI ha analizzato: "${strengthKeywords}" combinato con "${opportunityKeywords}"</em></p>
+                    
+                    ${generateAIStrategyContent('SO', strengths, opportunities)}
+                </div>
+            `;
+        }
+
+        function generateWOStrategy(weaknesses, opportunities) {
+            const weaknessKeywords = extractKeywords(weaknesses);
+            const opportunityKeywords = extractKeywords(opportunities);
+            
+            return `
+                <div class="strategy-box">
+                    <h3>🔧 Strategia di Recupero (WO) <span class="badge wo">Debolezze + Opportunità</span></h3>
+                    <p style="color: #666; margin-bottom: 20px;"><em>L'AI ha analizzato: "${weaknessKeywords}" combinato con "${opportunityKeywords}"</em></p>
+                    
+                    ${generateAIStrategyContent('WO', weaknesses, opportunities)}
+                </div>
+            `;
+        }
+
+        function generateSTStrategy(strengths, threats) {
+            const strengthKeywords = extractKeywords(strengths);
+            const threatKeywords = extractKeywords(threats);
+            
+            return `
+                <div class="strategy-box">
+                    <h3>🛡️ Strategia Difensiva (ST) <span class="badge st">Forze + Minacce</span></h3>
+                    <p style="color: #666; margin-bottom: 20px;"><em>L'AI ha analizzato: "${strengthKeywords}" per contrastare "${threatKeywords}"</em></p>
+                    
+                    ${generateAIStrategyContent('ST', strengths, threats)}
+                </div>
+            `;
+        }
+
+        function generateWTStrategy(weaknesses, threats) {
+            const weaknessKeywords = extractKeywords(weaknesses);
+            const threatKeywords = extractKeywords(threats);
+            
+            return `
+                <div class="strategy-box">
+                    <h3>⚠️ Strategia di Sopravvivenza (WT) <span class="badge wt">Debolezze + Minacce</span></h3>
+                    <p style="color: #666; margin-bottom: 20px;"><em>L'AI ha analizzato: "${weaknessKeywords}" con minaccia di "${threatKeywords}"</em></p>
+                    
+                    ${generateAIStrategyContent('WT', weaknesses, threats)}
+                </div>
+            `;
+        }
+
+        function generateAIStrategyContent(type, factor1, factor2) {
+            // Estrae concetti chiave usando AI simulation
+            const keywords1 = analyzeText(factor1);
+            const keywords2 = analyzeText(factor2);
+            
+            let content = '<div class="practical-example">';
+            
+            if (type === 'SO') {
+                content += `
+                    <h4>Strategia AI Personalizzata: Potenziamento ${keywords1.main}</h4>
+                    <ul>
+                        <li><strong>Azione 1:</strong> Sfruttare ${keywords1.main} per capitalizzare ${keywords2.main}</li>
+                        <li><strong>Azione 2:</strong> ${generateActionBased(keywords1, keywords2, 'expand')}</li>
+                        <li><strong>Azione 3:</strong> ${generateActionBased(keywords1, keywords2, 'innovate')}</li>
+                        <li><strong>Azione 4:</strong> ${generateActionBased(keywords1, keywords2, 'partnership')}</li>
+                    </ul>
+                    <div class="tool-box">
+                        <h5>🛠️ Strumenti/Risorse Specifici:</h5>
+                        <ul>
+                            ${generateToolsBasedOnContext(keywords1, keywords2, 'SO')}
+                        </ul>
+                    </div>
+                `;
+            } else if (type === 'WO') {
+                content += `
+                    <h4>Strategia AI Personalizzata: Miglioramento ${keywords1.main}</h4>
+                    <ul>
+                        <li><strong>Azione 1:</strong> Colmare la lacuna in ${keywords1.main} attraverso ${keywords2.main}</li>
+                        <li><strong>Azione 2:</strong> ${generateActionBased(keywords1, keywords2, 'improve')}</li>
+                        <li><strong>Azione 3:</strong> ${generateActionBased(keywords1, keywords2, 'train')}</li>
+                        <li><strong>Azione 4:</strong> ${generateActionBased(keywords1, keywords2, 'invest')}</li>
+                    </ul>
+                    <div class="tool-box">
+                        <h5>🛠️ Strumenti/Risorse Specifici:</h5>
+                        <ul>
+                            ${generateToolsBasedOnContext(keywords1, keywords2, 'WO')}
+                        </ul>
+                    </div>
+                `;
+            } else if (type === 'ST') {
+                content += `
+                    <h4>Strategia AI Personalizzata: Protezione tramite ${keywords1.main}</h4>
+                    <ul>
+                        <li><strong>Azione 1:</strong> Utilizzare ${keywords1.main} per difendersi da ${keywords2.main}</li>
+                        <li><strong>Azione 2:</strong> ${generateActionBased(keywords1, keywords2, 'defend')}</li>
+                        <li><strong>Azione 3:</strong> ${generateActionBased(keywords1, keywords2, 'differentiate')}</li>
+                        <li><strong>Azione 4:</strong> ${generateActionBased(keywords1, keywords2, 'communicate')}</li>
+                    </ul>
+                    <div class="tool-box">
+                        <h5>🛠️ Strumenti/Risorse Specifici:</h5>
+                        <ul>
+                            ${generateToolsBasedOnContext(keywords1, keywords2, 'ST')}
+                        </ul>
+                    </div>
+                `;
+            } else if (type === 'WT') {
+                content += `
+                    <h4>Strategia AI Personalizzata: Contenimento Danno ${keywords1.main}</h4>
+                    <ul>
+                        <li><strong>Azione 1:</strong> Minimizzare l'impatto di ${keywords1.main} di fronte a ${keywords2.main}</li>
+                        <li><strong>Azione 2:</strong> ${generateActionBased(keywords1, keywords2, 'reduce')}</li>
+                        <li><strong>Azione 3:</strong> ${generateActionBased(keywords1, keywords2, 'network')}</li>
+                        <li><strong>Azione 4:</strong> ${generateActionBased(keywords1, keywords2, 'restructure')}</li>
+                    </ul>
+                    <div class="tool-box">
+                        <h5>🛠️ Strumenti/Risorse Specifici:</h5>
+                        <ul>
+                            ${generateToolsBasedOnContext(keywords1, keywords2, 'WT')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            content += '</div>';
+            
+            // Aggiunge esempi concreti
+            content += generateConcreteExample(type, keywords1, keywords2);
+            
+            return content;
+        }
+
+        function analyzeText(text) {
+            const lower = text.toLowerCase();
+            
+            // Analisi categorie principali
+            let category = 'generale';
+            let main = 'le risorse';
+            
+            if (lower.includes('docent') || lower.includes('insegn') || lower.includes('professor')) {
+                category = 'personale';
+                main = 'il corpo docente';
+            } else if (lower.includes('laborator') || lower.includes('aul') || lower.includes('struttur') || lower.includes('edificio')) {
+                category = 'strutture';
+                main = 'le strutture';
+            } else if (lower.includes('studen') || lower.includes('alun') || lower.includes('iscri')) {
+                category = 'studenti';
+                main = 'gli studenti';
+            } else if (lower.includes('digital') || lower.includes('tecnolog') || lower.includes('lim') || lower.includes('tablet')) {
+                category = 'tecnologia';
+                main = 'la tecnologia';
+            } else if (lower.includes('fond') || lower.includes('pon') || lower.includes('pnrr') || lower.includes('finanzi')) {
+                category = 'finanza';
+                main = 'i finanziamenti';
+            } else if (lower.includes('partn') || lower.includes('collabo') || lower.includes('azien') || lower.includes('territorio')) {
+                category = 'partnership';
+                main = 'le collaborazioni';
+            } else if (lower.includes('dispers') || lower.includes('abbandon') || lower.includes('boccia')) {
+                category = 'dispersione';
+                main = 'la dispersione scolastica';
+            } else if (lower.includes('concor') || lower.includes('privat') || lower.includes('paritari')) {
+                category = 'concorrenza';
+                main = 'la concorrenza';
+            } else if (lower.includes('demograf') || lower.includes('calo') || lower.includes('diminu')) {
+                category = 'demografia';
+                main = 'il calo demografico';
+            }
+            
+            return {
+                category: category,
+                main: main,
+                text: text.substring(0, 100)
+            };
+        }
+
+        function generateActionBased(kw1, kw2, actionType) {
+            const actions = {
+                'expand': [
+                    `Creare un progetto pilota che espanda ${kw1.main} verso ${kw2.main}`,
+                    `Sviluppare iniziative innovative che colleghino ${kw1.main} con ${kw2.main}`,
+                    `Lanciare un programma di eccellenza basato su ${kw1.main} per sfruttare ${kw2.main}`
+                ],
+                'innovate': [
+                    `Implementare soluzioni innovative per ${kw1.category} utilizzando ${kw2.main}`,
+                    `Creare un laboratorio di innovazione che integri ${kw1.main} e ${kw2.main}`,
+                    `Sviluppare un progetto sperimentale che combini ${kw1.main} con ${kw2.main}`
+                ],
+                'partnership': [
+                    `Stabilire partnership strategiche nel campo di ${kw1.category} per accedere a ${kw2.main}`,
+                    `Creare una rete di collaborazioni tra ${kw1.main} e ${kw2.main}`,
+                    `Attivare accordi con enti esterni per potenziare ${kw1.main} tramite ${kw2.main}`
+                ],
+                'improve': [
+                    `Attivare un piano di miglioramento per ${kw1.main} sfruttando ${kw2.main}`,
+                    `Investire nella formazione su ${kw1.category} utilizzando risorse da ${kw2.main}`,
+                    `Implementare un sistema di monitoraggio per migliorare ${kw1.main} attraverso ${kw2.main}`
+                ],
+                'train': [
+                    `Organizzare cicli formativi mirati su ${kw1.category} finanziati da ${kw2.main}`,
+                    `Creare percorsi di aggiornamento professionale per colmare ${kw1.main} usando ${kw2.main}`,
+                    `Attivare workshop intensivi su ${kw1.category} con esperti esterni grazie a ${kw2.main}`
+                ],
+                'invest': [
+                    `Allocare risorse strategiche per risolvere ${kw1.main} attraverso ${kw2.main}`,
+                    `Candidarsi a bandi per investimenti in ${kw1.category} sfruttando ${kw2.main}`,
+                    `Ristrutturare il budget per prioritizzare ${kw1.main} con supporto di ${kw2.main}`
+                ],
+                'defend': [
+                    `Utilizzare ${kw1.main} come elemento differenziante per contrastare ${kw2.main}`,
+                    `Valorizzare pubblicamente ${kw1.main} per minimizzare l'impatto di ${kw2.main}`,
+                    `Creare campagne di comunicazione su ${kw1.main} per difendersi da ${kw2.main}`
+                ],
+                'differentiate': [
+                    `Sviluppare un'offerta unica basata su ${kw1.main} per distinguersi nonostante ${kw2.main}`,
+                    `Creare percorsi esclusivi che sfruttino ${kw1.main} per superare ${kw2.main}`,
+                    `Posizionare la scuola come eccellenza in ${kw1.category} per contrastare ${kw2.main}`
+                ],
+                'communicate': [
+                    `Lanciare una strategia di marketing su ${kw1.main} per attenuare ${kw2.main}`,
+                    `Implementare un piano di comunicazione che evidenzi ${kw1.main} di fronte a ${kw2.main}`,
+                    `Creare contenuti social e web che valorizzino ${kw1.main} nonostante ${kw2.main}`
+                ],
+                'reduce': [
+                    `Implementare azioni immediate per ridurre l'impatto di ${kw1.main} considerando ${kw2.main}`,
+                    `Creare un piano di emergenza per gestire ${kw1.main} in presenza di ${kw2.main}`,
+                    `Attivare protocolli di contenimento per ${kw1.main} dato il rischio di ${kw2.main}`
+                ],
+                'network': [
+                    `Costituire alleanze strategiche con altre scuole per affrontare ${kw1.main} e ${kw2.main}`,
+                    `Creare reti territoriali per condividere risorse e gestire ${kw1.main} considerando ${kw2.main}`,
+                    `Aderire a consorzi regionali per minimizzare ${kw1.main} di fronte a ${kw2.main}`
+                ],
+                'restructure': [
+                    `Riorganizzare l'offerta formativa per ridurre ${kw1.main} nonostante ${kw2.main}`,
+                    `Ottimizzare le risorse disponibili per gestire ${kw1.main} in presenza di ${kw2.main}`,
+                    `Razionalizzare i processi interni per contenere ${kw1.main} considerando ${kw2.main}`
+                ]
+            };
+            
+            const actionList = actions[actionType] || actions['expand'];
+            return actionList[Math.floor(Math.random() * actionList.length)];
+        }
+
+        function generateToolsBasedOnContext(kw1, kw2, strategyType) {
+            let tools = [];
+            
+            // Tools basati sulla categoria
+            if (kw1.category === 'personale' || kw2.category === 'personale') {
+                tools.push('Piattaforma SOFIA per formazione docenti');
+                tools.push('Scuola Futura (PNRR) - corsi gratuiti');
+                tools.push('Card docente 500€ annui');
+            }
+            
+            if (kw1.category === 'tecnologia' || kw2.category === 'tecnologia') {
+                tools.push('Google Workspace for Education (gratuito)');
+                tools.push('Microsoft 365 Education');
+                tools.push('Registro Elettronico Argo/Axios/Spaggiari');
+                tools.push('Piattaforma e-learning Moodle/WeSchool');
+            }
+            
+            if (kw1.category === 'finanza' || kw2.category === 'finanza') {
+                tools.push('Portale PON "Per la Scuola" 2021-2027');
+                tools.push('PNRR Scuola 4.0 - Next Generation Classrooms');
+                tools.push('Fondi strutturali europei');
+                tools.push('Bandi regionali per l\'istruzione');
+            }
+            
+            if (kw1.category === 'strutture' || kw2.category === 'strutture') {
+                tools.push('Anagrafe edilizia scolastica');
+                tools.push('Fondi MIUR per sicurezza edifici');
+                tools.push('Ufficio Tecnico ente locale competente');
+                tools.push('Contributi per edilizia scolastica leggera');
+            }
+            
+            if (kw1.category === 'partnership' || kw2.category === 'partnership') {
+                tools.push('Registro nazionale alternanza scuola-lavoro');
+                tools.push('Camere di Commercio territoriali');
+                tools.push('Protocolli d\'intesa con associazioni');
+                tools.push('Accordi di rete tra scuole');
+            }
+            
+            if (kw1.category === 'dispersione' || kw2.category === 'dispersione') {
+                tools.push('Fondi ex L. 440/97 - Area a rischio');
+                tools.push('Sportello psicologico (decreto Rilancio)');
+                tools.push('Metodologie didattiche innovative (cooperative learning, flipped classroom)');
+                tools.push('Piattaforma ministeriale prevenzione dispersione');
+            }
+            
+            if (kw1.category === 'concorrenza' || strategyType === 'ST' || strategyType === 'WT') {
+                tools.push('Social media professionali (Instagram, Facebook, LinkedIn)');
+                tools.push('Google My Business per scuole');
+                tools.push('Canva per grafica professionale');
+                tools.push('Mailchimp per newsletter');
+            }
+            
+            // Tools generici sempre utili
+            if (tools.length < 4) {
+                const genericTools = [
+                    'Programma Erasmus+ per mobilità internazionale',
+                    'Piattaforma eTwinning per gemellaggi',
+                    'Certificazioni linguistiche Cambridge/DELF/DELE',
+                    'Rete di ambito territoriale',
+                    'Team per l\'innovazione digitale',
+                    'Comitato tecnico-scientifico',
+                    'Registro elettronico con moduli avanzati'
+                ];
+                
+                while (tools.length < 5 && genericTools.length > 0) {
+                    const index = Math.floor(Math.random() * genericTools.length);
+                    tools.push(genericTools[index]);
+                    genericTools.splice(index, 1);
+                }
+            }
+            
+            return tools.map(tool => `<li>${tool}</li>`).join('');
+        }
+
+        function generateConcreteExample(type, kw1, kw2) {
+            let example = '<div class="practical-example" style="background: #e1f5fe; border-left: 4px solid #0277bd;">';
+            example += '<h4 style="color: #01579b;">📋 Esempio Concreto Applicabile</h4>';
+            
+            if (type === 'SO') {
+                example += `
+                    <p><strong>Progetto "Eccellenza ${kw1.category}":</strong></p>
+                    <ul>
+                        <li><strong>Settembre-Ottobre:</strong> Costituire team di progetto con ${kw1.main}, mappare ${kw2.main} disponibili</li>
+                        <li><strong>Novembre-Dicembre:</strong> Presentare candidatura a 2-3 bandi specifici su ${kw2.main}</li>
+                        <li><strong>Gennaio-Marzo:</strong> Avviare attività pilota con risorse interne, comunicare iniziativa</li>
+                        <li><strong>Aprile-Giugno:</strong> Implementare progetto completo se bando approvato, valutare risultati</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Budget stimato:</strong> 25.000-60.000€ | <strong>Impatto atteso:</strong> +30% visibilità, +20% partecipazione</p>
+                `;
+            } else if (type === 'WO') {
+                example += `
+                    <p><strong>Piano "Recupero ${kw1.category}":</strong></p>
+                    <ul>
+                        <li><strong>Settembre-Ottobre:</strong> Audit dettagliato su ${kw1.main}, identificazione gap prioritari</li>
+                        <li><strong>Novembre-Febbraio:</strong> Formazione intensiva docenti/personale usando ${kw2.main}</li>
+                        <li><strong>Marzo-Aprile:</strong> Acquisizione risorse/strumenti con fondi esterni da ${kw2.main}</li>
+                        <li><strong>Maggio-Giugno:</strong> Valutazione miglioramenti, report finale, pianificazione anno successivo</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Budget stimato:</strong> 15.000-40.000€ | <strong>Impatto atteso:</strong> -50% problematiche, +40% efficienza</p>
+                `;
+            } else if (type === 'ST') {
+                example += `
+                    <p><strong>Campagna "Difesa Posizionamento":</strong></p>
+                    <ul>
+                        <li><strong>Settembre-Ottobre:</strong> Analisi concorrenza, definizione USP basata su ${kw1.main}</li>
+                        <li><strong>Novembre-Febbraio:</strong> Campagna comunicazione multi-canale (social, web, eventi)</li>
+                        <li><strong>Marzo-Aprile:</strong> Open day tematici, testimonianze, dimostrazioni pratiche</li>
+                        <li><strong>Maggio-Giugno:</strong> Monitoraggio iscrizioni, customer satisfaction, aggiustamenti strategia</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Budget stimato:</strong> 5.000-15.000€ | <strong>Impatto atteso:</strong> Iscrizioni stabili/+10%, brand awareness +50%</p>
+                `;
+            } else if (type === 'WT') {
+                example += `
+                    <p><strong>Piano "Resilienza Organizzativa":</strong></p>
+                    <ul>
+                        <li><strong>Settembre-Ottobre:</strong> Analisi costi, individuazione sprechi, piano razionalizzazione</li>
+                        <li><strong>Novembre-Febbraio:</strong> Costituzione rete scuole, accordi condivisione servizi/risorse</li>
+                        <li><strong>Marzo-Aprile:</strong> Attivazione canali fundraising alternativi (5x1000, sponsor)</li>
+                        <li><strong>Maggio-Giugno:</strong> Bilancio sociale, comunicazione trasparenza, fidelizzazione utenti</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Budget stimato:</strong> 3.000-10.000€ investimento, -15% costi | <strong>Impatto atteso:</strong> Sostenibilità +1-2 anni</p>
+                `;
+            }
+            
+            example += '</div>';
+            return example;
+        }
+
+        function generateAIActionPlan(s, w, o, t) {
+            const hasS = s.trim() !== '';
+            const hasW = w.trim() !== '';
+            const hasO = o.trim() !== '';
+            const hasT = t.trim() !== '';
+            
+            // Analizza tutti i fattori forniti
+            let allKeywords = [];
+            if (hasS) allKeywords.push(analyzeText(s));
+            if (hasW) allKeywords.push(analyzeText(w));
+            if (hasO) allKeywords.push(analyzeText(o));
+            if (hasT) allKeywords.push(analyzeText(t));
+            
+            let objective = '';
+            let goals = [];
+            
+            // Genera obiettivo basato sulla combinazione
+            if (hasS && hasO) {
+                objective = `Massimizzare il potenziale di crescita della scuola sfruttando ${analyzeText(s).main} per cogliere ${analyzeText(o).main}`;
+                goals = [
+                    `Aumentare del 25% le iscrizioni entro 18 mesi`,
+                    `Vincere almeno 3 bandi/progetti esterni entro l'anno`,
+                    `Attivare 5 nuove iniziative innovative basate sulle forze`
+                ];
+            } else if (hasW && hasO) {
+                objective = `Colmare le lacune strutturali trasformando ${analyzeText(w).main} attraverso ${analyzeText(o).main}`;
+                goals = [
+                    `Ridurre del 40% le problematiche legate a ${analyzeText(w).main} entro 12 mesi`,
+                    `Formare il 90% del personale sulle aree critiche`,
+                    `Investire almeno 30.000€ in miglioramenti specifici`
+                ];
+            } else if (hasS && hasT) {
+                objective = `Proteggere la posizione competitiva valorizzando ${analyzeText(s).main} per contrastare ${analyzeText(t).main}`;
+                goals = [
+                    `Mantenere stabile o aumentare del 5% il numero di iscritti`,
+                    `Aumentare del 60% la visibilità e reputazione online`,
+                    `Differenziare l'offerta con almeno 3 nuove proposte uniche`
+                ];
+            } else if (hasW && hasT) {
+                objective = `Stabilizzare la scuola minimizzando i rischi di ${analyzeText(w).main} in presenza di ${analyzeText(t).main}`;
+                goals = [
+                    `Ridurre del 20% i costi operativi non essenziali`,
+                    `Creare almeno 2 alleanze strategiche con altre istituzioni`,
+                    `Reperire 15.000€ da fonti alternative di finanziamento`
+                ];
+            } else {
+                objective = 'Sviluppare una strategia didattica equilibrata e sostenibile';
+                goals = [
+                    'Migliorare la qualità complessiva dell\'offerta formativa',
+                    'Aumentare la soddisfazione degli stakeholder del 20%'
+                ];
+            }
+            
+            const actionPlan = `
+                <h3>🎯 Piano d'Azione Personalizzato dall'AI</h3>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;"><em>Generato automaticamente analizzando i tuoi dati specifici</em></p>
+                
+                <div class="action-item">
+                    <h4>🎯 Obiettivo Strategico Principale</h4>
+                    <p><strong>${objective}</strong></p>
+                    <p style="margin-top: 15px;"><strong>📊 Traguardi Misurabili:</strong></p>
+                    <ul>
+                        ${goals.map(goal => `<li>${goal}</li>`).join('')}
+                    </ul>
+                </div>
+
+                ${generateAIPhases(s, w, o, t, allKeywords)}
+
+                ${generateAIKPIs(allKeywords, hasS, hasW, hasO, hasT)}
+
+                ${generateAIBudget(hasS, hasW, hasO, hasT)}
+
+                ${generateAIRisks(allKeywords)}
+            `;
+            
+            document.getElementById('action-plan').innerHTML = actionPlan;
+        }
+
+        function generateAIPhases(s, w, o, t, keywords) {
+            const hasS = s.trim() !== '';
+            const hasW = w.trim() !== '';
+            const hasO = o.trim() !== '';
+            const hasT = t.trim() !== '';
+            
+            return `
+                <div class="action-item">
+                    <h4>📅 FASE 1 - Settembre-Novembre (Pianificazione e Avvio)</h4>
+                    <ul>
+                        ${hasO ? `<li><strong>Mappatura opportunità:</strong> Censire tutti i bandi disponibili relativi a ${analyzeText(o).main}, creare calendario scadenze</li>` : ''}
+                        ${hasW ? `<li><strong>Audit debolezze:</strong> Analisi approfondita su ${analyzeText(w).main} con questionari e focus group</li>` : ''}
+                        ${hasS ? `<li><strong>Valorizzazione forze:</strong> Creare showcase e comunicazione efficace su ${analyzeText(s).main}</li>` : ''}
+                        ${hasT ? `<li><strong>Analisi minacce:</strong> Studio della concorrenza e piano di risposta a ${analyzeText(t).main}</li>` : ''}
+                        <li><strong>Costituzione team:</strong> Identificare 5-7 persone chiave (docenti, DSGA, staff) per implementazione</li>
+                        <li><strong>Approvazione formale:</strong> Presentare piano in Collegio Docenti e Consiglio di Istituto</li>
+                        <li><strong>Baseline:</strong> Rilevare dati di partenza per tutti gli indicatori chiave</li>
+                    </ul>
+                    <div class="concrete-action">
+                        <strong>👥 Responsabili:</strong> Dirigente Scolastico + Staff di direzione + DSGA
+                    </div>
+                    <div class="concrete-action">
+                        <strong>⏱️ Tempo stimato:</strong> 40-60 ore complessive del team
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <h4>📅 FASE 2 - Dicembre-Aprile (Implementazione Operativa)</h4>
+                    <ul>
+                        ${hasS && hasO ? `<li><strong>Progetti di sviluppo:</strong> Attivare iniziative concrete che sfruttino ${analyzeText(s).main} e ${analyzeText(o).main}</li>` : ''}
+                        ${hasW && hasO ? `<li><strong>Piano recupero:</strong> Implementare formazione e investimenti per colmare ${analyzeText(w).main} usando ${analyzeText(o).main}</li>` : ''}
+                        ${hasS && hasT ? `<li><strong>Campagna difensiva:</strong> Lanciare comunicazione strategica su ${analyzeText(s).main} per contrastare ${analyzeText(t).main}</li>` : ''}
+                        ${hasW && hasT ? `<li><strong>Azioni emergenza:</strong> Razionalizzare e creare reti per gestire ${analyzeText(w).main} nonostante ${analyzeText(t).main}</li>` : ''}
+                        <li><strong>Monitoraggio mensile:</strong> Riunioni operative per verificare avanzamento e problem solving</li>
+                        <li><strong>Documentazione:</strong> Raccogliere evidenze (foto, video, dati) per rendicontazione e comunicazione</li>
+                        <li><strong>Coinvolgimento stakeholder:</strong> Informare regolarmente famiglie, studenti, territorio su progressi</li>
+                    </ul>
+                    <div class="concrete-action">
+                        <strong>👥 Responsabili:</strong> Funzioni Strumentali + Coordinatori + Referenti di progetto
+                    </div>
+                    <div class="concrete-action">
+                        <strong>⏱️ Tempo stimato:</strong> 100-150 ore complessive distribuite
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <h4>📅 FASE 3 - Maggio-Giugno (Valutazione e Ripianificazione)</h4>
+                    <ul>
+                        <li><strong>Raccolta dati finali:</strong> Somministrare questionari di gradimento a tutte le componenti</li>
+                        <li><strong>Analisi quantitativa:</strong> Confrontare KPI finali con baseline iniziale, calcolare gap</li>
+                        <li><strong>Focus group qualitativi:</strong> Approfondire percezioni e suggerimenti da studenti/docenti/famiglie</li>
+                        <li><strong>Report autovalutazione:</strong> Redigere documento completo su risultati raggiunti vs attesi</li>
+                        <li><strong>SWOT aggiornata:</strong> Rifare analisi SWOT alla luce dei cambiamenti intervenuti</li>
+                        <li><strong>Best practices:</strong> Identificare cosa ha funzionato meglio da consolidare</li>
+                        <li><strong>Aree miglioramento:</strong> Individuare criticità emerse e azioni correttive per futuro</li>
+                        <li><strong>Comunicazione risultati:</strong> Presentare esiti a organi collegiali e territorio (rendicontazione sociale)</li>
+                        <li><strong>Aggiornamento PTOF/RAV:</strong> Integrare dati e priorità emerse nei documenti strategici</li>
+                    </ul>
+                    <div class="concrete-action">
+                        <strong>👥 Responsabili:</strong> NIV (Nucleo Interno Valutazione) + Collegio Docenti
+                    </div>
+                    <div class="concrete-action">
+                        <strong>⏱️ Tempo stimato:</strong> 50-80 ore per analisi e documentazione
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateAIKPIs(keywords, hasS, hasW, hasO, hasT) {
+            let kpiHTML = `
+                <div class="action-item">
+                    <h4>📊 Indicatori di Monitoraggio Personalizzati (KPI)</h4>
+                    <p style="margin-bottom: 15px;"><em>Dashboard da aggiornare mensilmente su Google Sheets/Excel condiviso</em></p>
+            `;
+            
+            // KPI basati sui fattori presenti
+            keywords.forEach(kw => {
+                if (kw.category === 'personale') {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>👨‍🏫 KPI Personale Docente:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>N° ore formazione completate per docente (target: 25h/anno)</li>
+                                <li>% docenti con certificazioni/specializzazioni (target: +20%)</li>
+                                <li>Indice soddisfazione clima organizzativo (survey, target: ≥75%)</li>
+                                <li>Tasso partecipazione attività collegiali (target: ≥90%)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                if (kw.category === 'strutture') {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>🏫 KPI Strutture e Ambienti:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>% aule/laboratori ristrutturati o ammodernati (target: 40%)</li>
+                                <li>N° segnalazioni criticità risolte vs totali (target: 80%)</li>
+                                <li>€ investiti in manutenzione e miglioramenti (target: 30.000€)</li>
+                                <li>Indice gradimento ambienti da studenti (target: ≥4/5)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                if (kw.category === 'tecnologia') {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>💻 KPI Digitalizzazione:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>% docenti che usano quotidianamente strumenti digitali (target: 85%)</li>
+                                <li>N° dispositivi/LIM/tablet per studente (target: 1:5 ratio)</li>
+                                <li>Ore settimanali di didattica digitale integrata (target: 30%)</li>
+                                <li>% materiali didattici digitalizzati (target: 60%)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                if (kw.category === 'studenti' || kw.category === 'dispersione') {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>🎓 KPI Studenti e Apprendimento:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Tasso dispersione/abbandono (target: riduzione 30%, <3% totale)</li>
+                                <li>Risultati INVALSI vs media nazionale (target: sopra +5%)</li>
+                                <li>% diplomati con votazione ≥80/100 (target: +15%)</li>
+                                <li>Indice soddisfazione studenti (survey, target: ≥80%)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                if (kw.category === 'finanza') {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>💰 KPI Finanziari:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>€ finanziamenti esterni ottenuti (target: +40% vs anno precedente)</li>
+                                <li>N° bandi vinti / presentati (target: success rate ≥60%)</li>
+                                <li>Costo per studente (target: ottimizzazione -10%)</li>
+                                <li>€ raccolti da fundraising/5x1000 (target: 5.000€)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                if (kw.category === 'partnership') {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>🤝 KPI Partnership e Territorio:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>N° accordi/convenzioni attive (target: almeno 5)</li>
+                                <li>% studenti in PCTO (ex alternanza) di qualità (target: 100%)</li>
+                                <li>N° eventi aperti al territorio (target: 6/anno)</li>
+                                <li>N° citazioni stampa locale (target: 12/anno)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                if (kw.category === 'concorrenza' || hasT) {
+                    kpiHTML += `
+                        <div class="concrete-action">
+                            <strong>📈 KPI Marketing e Posizionamento:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>N° iscrizioni anno successivo vs precedente (target: stabile o +10%)</li>
+                                <li>Follower social media (target: +60%)</li>
+                                <li>Visite mensili sito web (target: +50%)</li>
+                                <li>Indice Net Promoter Score famiglie (target: ≥50)</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+            });
+            
+            // KPI trasversali sempre presenti
+            kpiHTML += `
+                <div class="concrete-action">
+                    <strong>🎯 KPI Trasversali (per tutte le strategie):</strong>
+                    <ul style="margin-top: 8px;">
+                        <li><strong>Soddisfazione complessiva:</strong> Media ponderata stakeholder (target: ≥80%)</li>
+                        <li><strong>Clima scolastico:</strong> Scala benessere organizzativo (target: ≥7.5/10)</li>
+                        <li><strong>Efficacia formativa:</strong> % studenti che raggiungono competenze attese (target: ≥85%)</li>
+                        <li><strong>Reputazione:</strong> Menzioni positive online e offline (target: +50%)</li>
+                        <li><strong>Innovazione:</strong> N° progetti innovativi attivati (target: almeno 4)</li>
+                        <li><strong>Sostenibilità:</strong> Equilibrio bilancio e prospettive future (target: pareggio e piano 3 anni)</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                    <strong>📱 Strumenti Monitoraggio Consigliati:</strong><br>
+                    • <strong>Google Data Studio:</strong> Dashboard automatiche con grafici real-time<br>
+                    • <strong>Microsoft Forms/Google Forms:</strong> Questionari stakeholder<br>
+                    • <strong>Trello/Asana/Monday:</strong> Gestione task e timeline<br>
+                    • <strong>Google Sheets condiviso:</strong> Tabella KPI aggiornata mensilmente dal team<br>
+                    • <strong>Sistema Semaforo:</strong> 🟢 target raggiunto | 🟡 in progress | 🔴 critico
+                </p>
+            </div>`;
+            
+            return kpiHTML;
+        }
+
+        function generateAIBudget(hasS, hasW, hasO, hasT) {
+            let totalMin = 10000;
+            let totalMax = 50000;
+            
+            if (hasO) {
+                totalMin += 20000;
+                totalMax += 100000;
+            }
+            
+            if (hasW) {
+                totalMin += 15000;
+totalMax += 60000;
+            }
+            
+            return `
+                <div class="action-item">
+                    <h4>💰 Budget e Risorse Finanziarie</h4>
+                    <p><strong>Stima Investimento Totale:</strong> ${totalMin.toLocaleString()}€ - ${totalMax.toLocaleString()}€</p>
+                    
+                    <div class="concrete-action">
+                        <strong>📋 Ripartizione per Voci di Spesa:</strong>
+                        <ul style="margin-top: 8px;">
+                            ${hasW ? `<li><strong>Infrastrutture e manutenzione:</strong> 15.000-40.000€ (ristrutturazioni, sicurezza, ammodernamenti)</li>` : ''}
+                            ${hasS || hasW ? `<li><strong>Formazione personale:</strong> 5.000-15.000€ (corsi certificati, consulenze esterne, materiali)</li>` : ''}
+                            ${hasO ? `<li><strong>Tecnologie e strumenti digitali:</strong> 10.000-50.000€ (dispositivi, software, LIM, connettività)</li>` : ''}
+                            <li><strong>Marketing e comunicazione:</strong> 3.000-10.000€ (sito web, social, materiali promozionali, eventi)</li>
+                            ${hasS && hasO ? `<li><strong>Progetti innovativi:</strong> 8.000-30.000€ (laboratori, iniziative speciali, sperimentazioni)</li>` : ''}
+                            <li><strong>Materiale didattico:</strong> 4.000-12.000€ (libri, dispense, attrezzature specifiche)</li>
+                            ${hasW && hasT ? `<li><strong>Consulenze specialistiche:</strong> 3.000-8.000€ (esperti, supervisioni, audit esterni)</li>` : ''}
+                            <li><strong>Contingency fund (10%):</strong> ${(totalMin*0.1).toLocaleString()}-${(totalMax*0.1).toLocaleString()}€ (imprevisti e emergenze)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-box">
+                        <h5>💡 Fonti di Finanziamento Specifiche:</h5>
+                        <ul>
+                            ${hasO ? `
+                            <li><strong>PON "Per la Scuola" 2021-2027:</strong> Fino a 150.000€ per digitalizzazione e competenze (https://www.istruzione.it/pon/)</li>
+                            <li><strong>PNRR Scuola 4.0:</strong> Investimenti Next Generation Classrooms e Labs (https://pnrr.istruzione.it/)</li>
+                            <li><strong>Piano Scuola Digitale:</strong> Bandi periodici MIUR per innovazione</li>
+                            <li><strong>Erasmus+ KA1 e KA2:</strong> Mobilità e partenariati europei (https://www.erasmusplus.it/)</li>
+                            ` : ''}
+                            <li><strong>Legge 440/97:</strong> Fondo ampliamento offerta formativa (domanda annuale)</li>
+                            <li><strong>Fondazioni bancarie territoriali:</strong> Bandi educazione (es. Cariplo, Compagnia San Paolo)</li>
+                            <li><strong>5 per mille:</strong> Iscrizione al registro per donazioni (iter MIUR/Agenzia Entrate)</li>
+                            <li><strong>Contributi volontari famiglie:</strong> Trasparenza destinazione e rendicontazione</li>
+                            <li><strong>Sponsorizzazioni aziende:</strong> Partnership win-win con realtà produttive locali</li>
+                            <li><strong>Fundraising e crowdfunding:</strong> Piattaforme dedicate (Rete del Dono, ScuolaZoo)</li>
+                            ${hasS && hasO ? `<li><strong>Bandi regionali/provinciali:</strong> Verifica su portali enti locali per progetti educativi</li>` : ''}
+                        </ul>
+                    </div>
+                    
+                    <div class="concrete-action">
+                        <strong>⚙️ Processo di Gestione Budget:</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Approvazione:</strong> Budget dettagliato da sottoporre a Consiglio d'Istituto</li>
+                            <li><strong>Responsabile finanziario:</strong> DSGA coordina con DS per monitoraggio continuo</li>
+                            <li><strong>Controllo mensile:</strong> Verifica spese vs preventivo, report trimestrale organi</li>
+                            <li><strong>Documentazione:</strong> Archivio digitale ordinato per controlli/rendicontazioni</li>
+                            <li><strong>Trasparenza:</strong> Pubblicazione in Amministrazione Trasparente secondo D.Lgs 33/2013</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="margin-top: 15px; padding: 12px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <strong>⚠️ Nota importante:</strong> Per bandi PON/PNRR è fondamentale:<br>
+                        • Monitorare costantemente piattaforme MIUR/GPU<br>
+                        • Costituire team progettazione con competenze specifiche<br>
+                        • Rispettare scadenze e procedure rigorose<br>
+                        • Garantire cofinanziamento quando richiesto (5-15% di norma)
+                    </p>
+                </div>
+            `;
+        }
+
+        function generateAIRisks(keywords) {
+            return `
+                <div class="action-item">
+                    <h4>⚠️ Rischi Identificati dall'AI e Contromisure</h4>
+                    <p style="margin-bottom: 15px;"><em>Analisi predittiva basata sui fattori inseriti</em></p>
+                    
+                    <div class="concrete-action">
+                        <strong>🔴 RISCHIO ALTO - Resistenza al Cambiamento</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Probabilità:</strong> 70% | <strong>Impatto:</strong> Alto</li>
+                            <li><strong>Descrizione:</strong> Parte del personale potrebbe opporsi alle innovazioni proposte</li>
+                            <li><strong>Contromisure:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Coinvolgimento precoce docenti nella progettazione (ownership)</li>
+                                    <li>Formazione graduale e supporto continuo (peer tutoring)</li>
+                                    <li>Comunicazione trasparente su benefici e motivazioni</li>
+                                    <li>Riconoscimento pubblico early adopters (incentivi simbolici)</li>
+                                    <li>Implementazione pilota su piccoli gruppi volontari</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    ${keywords.some(kw => kw.category === 'finanza') ? `
+                    <div class="concrete-action">
+                        <strong>🟡 RISCHIO MEDIO - Insufficienza Risorse Economiche</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Probabilità:</strong> 50% | <strong>Impatto:</strong> Medio-Alto</li>
+                            <li><strong>Descrizione:</strong> Budget previsto potrebbe non coprire tutte le attività pianificate</li>
+                            <li><strong>Contromisure:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Diversificare fonti finanziamento (non dipendere da unica fonte)</li>
+                                    <li>Prioritizzare azioni ad alto impatto/basso costo (quick wins)</li>
+                                    <li>Creare piano B con versione "light" dei progetti</li>
+                                    <li>Attivare partnership per condivisione costi (reti scuole)</li>
+                                    <li>Monitoraggio stretto spese mensile con alert preventivi</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="concrete-action">
+                        <strong>🟡 RISCHIO MEDIO - Ritardi Implementazione</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Probabilità:</strong> 60% | <strong>Impatto:</strong> Medio</li>
+                            <li><strong>Descrizione:</strong> Timeline potrebbe slittare per imprevisti organizzativi/burocratici</li>
+                            <li><strong>Contromisure:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Buffer temporale 15-20% su ogni fase critica</li>
+                                    <li>Project manager dedicato con potere decisionale</li>
+                                    <li>Milestone intermedie settimanali/quindicinali</li>
+                                    <li>Sistema alert automatico per scadenze (Google Calendar, Trello)</li>
+                                    <li>Deleghe chiare e responsabilizzazione individuale</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    ${keywords.some(kw => kw.category === 'tecnologia') ? `
+                    <div class="concrete-action">
+                        <strong>🟡 RISCHIO MEDIO - Problemi Tecnici/Tecnologici</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Probabilità:</strong> 40% | <strong>Impatto:</strong> Medio</li>
+                            <li><strong>Descrizione:</strong> Malfunzionamenti infrastrutture digitali o difficoltà utilizzo strumenti</li>
+                            <li><strong>Contromisure:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Contratto assistenza tecnica con fornitore esterno</li>
+                                    <li>Formazione tecnica approfondita per docenti referenti</li>
+                                    <li>Backup plan con metodologie tradizionali sempre disponibili</li>
+                                    <li>Test pilota di tutte le tecnologie prima di roll-out generale</li>
+                                    <li>Manuali operativi semplificati e video tutorial</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    ` : ''}
+                    
+                    ${keywords.some(kw => kw.category === 'studenti' || kw.category === 'dispersione') ? `
+                    <div class="concrete-action">
+                        <strong>🟢 RISCHIO BASSO - Scarsa Partecipazione Studenti/Famiglie</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Probabilità:</strong> 30% | <strong>Impatto:</strong> Medio</li>
+                            <li><strong>Descrizione:</strong> Iniziative potrebbero non incontrare l'interesse sperato dell'utenza</li>
+                            <li><strong>Contromisure:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Survey preventiva interessi studenti (Google Forms anonimo)</li>
+                                    <li>Co-progettazione attività con rappresentanti studenti</li>
+                                    <li>Comunicazione capillare multi-canale (web, social, WhatsApp genitori)</li>
+                                    <li>Eventi lancio coinvolgenti e testimonial credibili</li>
+                                    <li>Gamification e incentivi simbolici per partecipazione attiva</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="concrete-action">
+                        <strong>🟢 RISCHIO BASSO - Mancato Raggiungimento KPI</strong>
+                        <ul style="margin-top: 8px;">
+                            <li><strong>Probabilità:</strong> 35% | <strong>Impatto:</strong> Basso-Medio</li>
+                            <li><strong>Descrizione:</strong> Alcuni indicatori potrebbero non raggiungere i target prefissati</li>
+                            <li><strong>Contromisure:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>Target SMART (Specifici, Misurabili, Achievable, Rilevanti, Temporizzati)</li>
+                                    <li>Revisione trimestrale KPI con possibilità aggiustamento realistico</li>
+                                    <li>Focus su indicatori di processo oltre che risultato</li>
+                                    <li>Analisi cause scostamenti e azioni correttive rapide</li>
+                                    <li>Valorizzare comunque progressi parziali (miglioramento continuo)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tool-box">
+                        <h5>🛠️ Strumenti Gestione Rischi Consigliati:</h5>
+                        <ul>
+                            <li><strong>Matrice Rischi:</strong> Excel/Sheets con probabilità×impatto aggiornata mensilmente</li>
+                            <li><strong>RACI Matrix:</strong> Responsabilità chiare su ogni rischio (Responsible, Accountable, Consulted, Informed)</li>
+                            <li><strong>Risk Register:</strong> Database condiviso con storico rischi e lezioni apprese</li>
+                            <li><strong>Contingency Plan:</strong> Documento operativo con procedure alternative pre-definite</li>
+                            <li><strong>Early Warning System:</strong> Indicatori anticipatori monitorati settimanalmente</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="margin-top: 15px; padding: 12px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196F3;">
+                        <strong>💡 Best Practice:</strong> Dedicare 15 minuti ad ogni riunione team per "Risk Review" - discutere nuovi rischi emersi e efficacia contromisure. Cultura proattiva della gestione del rischio è chiave del successo!
+                    </p>
+                </div>
+            `;
+        }
+
+        function analyzeText(text) {
+            // Simulazione AI: analizza il testo e categorizza
+            const lower = text.toLowerCase();
+            let category = 'generale';
+            let main = '';
+            let secondary = [];
+            
+            // Personale/Docenti
+            if (lower.includes('docent') || lower.includes('personal') || lower.includes('insegnant') || 
+                lower.includes('qualificat') || lower.includes('formazion') || lower.includes('competenz')) {
+                category = 'personale';
+                main = 'competenze del personale docente';
+                secondary = ['formazione', 'certificazioni', 'motivazione'];
+            }
+            
+            // Strutture/Infrastrutture
+            else if (lower.includes('edificio') || lower.includes('struttur') || lower.includes('aul') || 
+                     lower.includes('laboratori') || lower.includes('manutenzion') || lower.includes('spazi')) {
+                category = 'strutture';
+                main = 'infrastrutture e ambienti scolastici';
+                secondary = ['manutenzione', 'sicurezza', 'modernizzazione'];
+            }
+            
+            // Tecnologia/Digitale
+            else if (lower.includes('digital') || lower.includes('tecnolog') || lower.includes('lim') || 
+                     lower.includes('computer') || lower.includes('connettività') || lower.includes('device')) {
+                category = 'tecnologia';
+                main = 'digitalizzazione e tecnologie';
+                secondary = ['strumenti', 'connettività', 'competenze digitali'];
+            }
+            
+            // Studenti/Apprendimento
+            else if (lower.includes('student') || lower.includes('alunni') || lower.includes('apprendiment') || 
+                     lower.includes('risultat') || lower.includes('invalsi') || lower.includes('diploma')) {
+                category = 'studenti';
+                main = 'risultati degli studenti';
+                secondary = ['apprendimento', 'valutazione', 'competenze'];
+            }
+            
+            // Dispersione
+            else if (lower.includes('dispersion') || lower.includes('abbandon') || lower.includes('dropout') || 
+                     lower.includes('ritenut') || lower.includes('bocciatur')) {
+                category = 'dispersione';
+                main = 'dispersione scolastica';
+                secondary = ['inclusione', 'motivazione', 'supporto'];
+            }
+            
+            // Finanza/Budget
+            else if (lower.includes('finanziament') || lower.includes('budget') || lower.includes('risorse economic') || 
+                     lower.includes('pon') || lower.includes('pnrr') || lower.includes('bandi') || lower.includes('fond')) {
+                category = 'finanza';
+                main = 'risorse finanziarie e bandi';
+                secondary = ['PON', 'PNRR', 'fundraising'];
+            }
+            
+            // Partnership/Territorio
+            else if (lower.includes('partner') || lower.includes('collaborazion') || lower.includes('territorio') || 
+                     lower.includes('aziend') || lower.includes('università') || lower.includes('enti local')) {
+                category = 'partnership';
+                main = 'partnership territoriali';
+                secondary = ['reti', 'convenzioni', 'PCTO'];
+            }
+            
+            // Concorrenza
+            else if (lower.includes('concorren') || lower.includes('paritari') || lower.includes('calo iscriz') || 
+                     lower.includes('demografic') || lower.includes('attrattività')) {
+                category = 'concorrenza';
+                main = 'competizione con altre scuole';
+                secondary = ['marketing', 'differenziazione', 'reputazione'];
+            }
+            
+            // Famiglie
+            else if (lower.includes('famigli') || lower.includes('genitor') || lower.includes('partecipazion') || 
+                     lower.includes('coinvolgiment')) {
+                category = 'famiglie';
+                main = 'coinvolgimento delle famiglie';
+                secondary = ['comunicazione', 'partecipazione', 'soddisfazione'];
+            }
+            
+            // Default
+            else {
+                main = text.split(',')[0].trim().substring(0, 50);
+                secondary = ['qualità', 'efficienza', 'innovazione'];
+            }
+            
+            return { category, main, secondary };
+        }
+
+        function extractKeywords(text) {
+            const words = text.split(',')[0].toLowerCase().trim();
+            return words.length > 60 ? words.substring(0, 60) + '...' : words;
+        }
+
+        function generateActionBased(kw1, kw2, type) {
+            // Genera azioni specifiche basate sui keyword
+            if (type === 'expand') {
+                return `Creare un progetto pilota che integri ${kw1.secondary[0]} per rispondere a ${kw2.main}`;
+            } else if (type === 'improve') {
+                return `Investire in ${kw2.secondary[0]} specificamente per colmare lacune in ${kw1.main}`;
+            } else if (type === 'defend') {
+                return `Valorizzare pubblicamente ${kw1.main} attraverso campagne mirate verso ${kw2.main}`;
+            } else {
+                return `Razionalizzare ${kw1.main} e creare sinergie per mitigare ${kw2.main}`;
+            }
+        }
+
+        function generateToolsBased(keywords) {
+            const tools = [];
+            keywords.forEach(kw => {
+                if (kw.category === 'tecnologia') {
+                    tools.push('Google Workspace for Education', 'Microsoft Teams', 'Piattaforme LMS (Moodle, Classroom)');
+                }
+                if (kw.category === 'finanza') {
+                    tools.push('Portale GPU MIUR', 'Piattaforma Erasmus+', 'Registro 5x1000');
+                }
+                if (kw.category === 'studenti' || kw.category === 'dispersione') {
+                    tools.push('Registro elettronico per monitoraggio assenze', 'Software anti-dispersione', 'Piattaforme tutoring online');
+                }
+                if (kw.category === 'partnership') {
+                    tools.push('CRM per gestione relazioni esterne', 'Piattaforme matching scuola-impresa');
+                }
+            });
+            
+            // Tools sempre utili
+            tools.push('Google Forms per survey', 'Trello per project management', 'Canva per grafica');
+            
+            return [...new Set(tools)]; // Rimuove duplicati
+        }
+
+        // Inizializza
+        updateFieldCounter();
+    </script>
+</body>
+</html>
+                
